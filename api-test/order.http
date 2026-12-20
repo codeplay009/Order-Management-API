@@ -1,0 +1,192 @@
+
+# ### 2. Login as Acme ADMIN
+# POST http://localhost:3000/api/auth/login
+# Content-Type: application/json
+
+# {
+#   "email": "admin@acme.test",
+#   "password": "Password123!",
+#   "organisationName": "Acme Corp"
+# }
+
+
+
+### 3. Create Customer
+# POST http://localhost:3000/api/customers
+# Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiIxMTExMTExMS0xMTExLTQxMTEtODExMS0xMTExMTExMTEyMDEiLCJvcmdhbmlzYXRpb25JZCI6IjExMTExMTExLTExMTEtNDExMS04MTExLTExMTExMTExMTEwMSIsInJvbGUiOiJBRE1JTiIsImlhdCI6MTc5Nzc2MzU3OSwiZXhwIjoxNzk3ODQ5OTc5fQ.pCgizKJysHbIV0_LgxvL0NGF5zpfJudkqu2yJIRz_0A
+# Content-Type: application/json
+
+# {
+#   "name": "Rahul Sharma",
+#   "email": "rahul@example.com",
+#   "phone": "9876543210",
+#   "address": "New Delhi, India"
+# }
+
+
+
+### 4. Create Order
+# POST http://localhost:3000/api/orders
+# Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiIxMTExMTExMS0xMTExLTQxMTEtODExMS0xMTExMTExMTEyMDEiLCJvcmdhbmlzYXRpb25JZCI6IjExMTExMTExLTExMTEtNDExMS04MTExLTExMTExMTExMTEwMSIsInJvbGUiOiJBRE1JTiIsImlhdCI6MTc5Nzc2MzU3OSwiZXhwIjoxNzk3ODQ5OTc5fQ.pCgizKJysHbIV0_LgxvL0NGF5zpfJudkqu2yJIRz_0A
+# Content-Type: application/json
+
+# {
+#   "customerId": "0b4eb174-b24d-4ff8-bfe5-f06e6a2bb34d",
+#   "items": [
+#     {
+#       "productName": "Laptop",
+#       "quantity": 2,
+#       "unitPrice": 50000
+#     },
+#     {
+#       "productName": "Mouse",
+#       "quantity": 3,
+#       "unitPrice": 500
+#     }
+#   ]
+# }
+
+
+### 5. Get Order Details
+# GET http://localhost:3000/api/orders/51cd97d3-e720-46fd-9cf0-f5b74e0ed9f9
+# Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiIxMTExMTExMS0xMTExLTQxMTEtODExMS0xMTExMTExMTEyMDEiLCJvcmdhbmlzYXRpb25JZCI6IjExMTExMTExLTExMTEtNDExMS04MTExLTExMTExMTExMTEwMSIsInJvbGUiOiJBRE1JTiIsImlhdCI6MTc5Nzc2MzU3OSwiZXhwIjoxNzk3ODQ5OTc5fQ.pCgizKJysHbIV0_LgxvL0NGF5zpfJudkqu2yJIRz_0A
+
+
+
+### 6. List Orders
+# GET http://localhost:3000/api/orders?page=1&limit=10
+# Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiIxMTExMTExMS0xMTExLTQxMTEtODExMS0xMTExMTExMTEyMDEiLCJvcmdhbmlzYXRpb25JZCI6IjExMTExMTExLTExMTEtNDExMS04MTExLTExMTExMTExMTEwMSIsInJvbGUiOiJBRE1JTiIsImlhdCI6MTc5Nzc2MzU3OSwiZXhwIjoxNzk3ODQ5OTc5fQ.pCgizKJysHbIV0_LgxvL0NGF5zpfJudkqu2yJIRz_0A
+
+
+### 7. Filter Orders by Status
+# GET http://localhost:3000/api/orders?page=1&limit=10&status=DRAFT
+# Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiIxMTExMTExMS0xMTExLTQxMTEtODExMS0xMTExMTExMTEyMDEiLCJvcmdhbmlzYXRpb25JZCI6IjExMTExMTExLTExMTEtNDExMS04MTExLTExMTExMTExMTEwMSIsInJvbGUiOiJBRE1JTiIsImlhdCI6MTc5Nzc2MzU3OSwiZXhwIjoxNzk3ODQ5OTc5fQ.pCgizKJysHbIV0_LgxvL0NGF5zpfJudkqu2yJIRz_0A
+
+
+##------------Acme Testing-------------------
+
+### 8. Login as Acme VIEWER
+# POST http://localhost:3000/api/auth/login
+# Content-Type: application/json
+
+# {
+#   "email": "viewer@acme.test",
+#   "password": "Password123!",
+#   "organisationName": "Acme Corp"
+# }
+
+@viewerToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiIxMTExMTExMS0xMTExLTQxMTEtODExMS0xMTExMTExMTEyMDIiLCJvcmdhbmlzYXRpb25JZCI6IjExMTExMTExLTExMTEtNDExMS04MTExLTExMTExMTExMTEwMSIsInJvbGUiOiJWSUVXRVIiLCJpYXQiOjE3OTc3NjQzMjEsImV4cCI6MTc5Nzg1MDcyMX0.-nAUrtz97yQgtMKYiBqEk1pnQlHsMQD71OAfllLEkvc
+
+@baseUrl = http://localhost:3000
+
+## 9. VIEWER - Get Orders (Should Succeed)
+# GET {{baseUrl}}/api/orders?page=1&limit=10
+# Authorization: Bearer {{viewerToken}}
+
+
+### 10. VIEWER - Create Customer (Should Fail)
+# POST {{baseUrl}}/api/customers
+# Authorization: Bearer {{viewerToken}}
+# Content-Type: application/json
+
+# {
+#   "name": "Viewer Test Customer",
+#   "email": "viewer-test@example.com"
+# }
+
+
+## 11. VIEWER - Create Order (Should Fail)
+# POST {{baseUrl}}/api/orders
+# Authorization: Bearer {{viewerToken}}
+# Content-Type: application/json
+
+# {
+#   "customerId": "{{customerId}}",
+#   "items": [
+#     {
+#       "productName": "Keyboard",
+#       "quantity": 1,
+#       "unitPrice": 1000
+#     }
+#   ]
+# }
+
+
+### 12. VIEWER - Update Order Status (Should Fail)
+# PATCH {{baseUrl}}/api/orders/{{orderId}}/status
+# Authorization: Bearer {{viewerToken}}
+# Content-Type: application/json
+
+# {
+#   "status": "CONFIRMED"
+# }
+
+##------------ORGANISATION LEVEL ISOLATION----------------
+
+### 13. Login as Globex ADMIN
+# POST {{baseUrl}}/api/auth/login
+# Content-Type: application/json
+
+# {
+#   "email": "admin@globex.test",
+#   "password": "Password123!",
+#   "organisationName": "Globex Ltd"
+# }
+
+@globexAdminToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiIyMjIyMjIyMi0yMjIyLTQyMjItODIyMi0yMjIyMjIyMjIyMDEiLCJvcmdhbmlzYXRpb25JZCI6IjIyMjIyMjIyLTIyMjItNDIyMi04MjIyLTIyMjIyMjIyMjIwMiIsInJvbGUiOiJBRE1JTiIsImlhdCI6MTc5Nzc2ODYzMywiZXhwIjoxNzk3ODU1MDMzfQ.OBn8ApOolYvjGC7xpFiRwgvBfCBmqbC5_5R7-4Z5FZk
+
+
+## 14. Globex tries to access Acme order
+# GET {{baseUrl}}/api/orders/51cd97d3-e720-46fd-9cf0-f5b74e0ed9f9
+# Authorization: Bearer {{globexAdminToken}}
+
+
+### 15. Globex tries to access Acme customer
+# GET {{baseUrl}}/api/customers/0b4eb174-b24d-4ff8-bfe5-f06e6a2bb34d
+# Authorization: Bearer {{globexAdminToken}}
+
+
+
+### 16. Globex lists its own orders
+# GET {{baseUrl}}/api/orders?page=1&limit=10
+# Authorization: Bearer {{globexAdminToken}}
+
+
+
+### 17. DRAFT -> CONFIRMED
+# PATCH {{baseUrl}}/api/orders/22222222-2222-4222-8222-222222222401/status
+# Authorization: Bearer {{globexAdminToken}}
+# Content-Type: application/json
+
+# {
+#   "status": "CONFIRMED"
+# }
+
+
+### 18. CONFIRMED -> SHIPPED
+# PATCH {{baseUrl}}/api/orders/22222222-2222-4222-8222-222222222401/status
+# Authorization: Bearer {{globexAdminToken}}
+# Content-Type: application/json
+
+# {
+#   "status": "SHIPPED"
+# }
+
+
+### 19. SHIPPED -> DELIVERED
+# PATCH {{baseUrl}}/api/orders/22222222-2222-4222-8222-222222222401/status
+# Authorization: Bearer {{globexAdminToken}}
+# Content-Type: application/json
+
+# {
+#   "status": "DELIVERED"
+# }
+
+### 20. Try invalid transition from DELIVERED
+PATCH {{baseUrl}}/api/orders/22222222-2222-4222-8222-222222222401/status
+Authorization: Bearer {{globexAdminToken}}
+Content-Type: application/json
+
+{
+  "status": "CANCELLED"
+}
